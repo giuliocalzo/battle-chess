@@ -1,0 +1,122 @@
+{
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 8,
+  "rows": 5,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "fps": 5,
+      "hitFrame": null
+    },
+    "walk": {
+      "row": 1,
+      "frames": 8,
+      "fps": 12,
+      "hitFrame": null
+    },
+    "attack": {
+      "row": 2,
+      "frames": 8,
+      "fps": 12,
+      "hitFrame": 4
+    },
+    "death": {
+      "row": 3,
+      "frames": 8,
+      "fps": 10,
+      "hitFrame": null
+    },
+    "victory": {
+      "row": 4,
+      "frames": 6,
+      "fps": 8,
+      "hitFrame": null
+    }
+  },
+  "sheets": {
+    "w": {
+      "p": "assets/sprites/white_pawn.png",
+      "r": "assets/sprites/white_rook.png",
+      "n": "assets/sprites/white_knight.png",
+      "b": "assets/sprites/white_bishop.png",
+      "q": "assets/sprites/white_queen.png",
+      "k": "assets/sprites/white_king.png"
+    },
+    "b": {
+      "p": "assets/sprites/black_pawn.png",
+      "r": "assets/sprites/black_rook.png",
+      "n": "assets/sprites/black_knight.png",
+      "b": "assets/sprites/black_bishop.png",
+      "q": "assets/sprites/black_queen.png",
+      "k": "assets/sprites/black_king.png"
+    }
+  },
+  "themes": {
+    "medieval": {
+      "sheets": {
+        "w": {
+          "p": "assets/sprites/white_pawn.png",
+          "r": "assets/sprites/white_rook.png",
+          "n": "assets/sprites/white_knight.png",
+          "b": "assets/sprites/white_bishop.png",
+          "q": "assets/sprites/white_queen.png",
+          "k": "assets/sprites/white_king.png"
+        },
+        "b": {
+          "p": "assets/sprites/black_pawn.png",
+          "r": "assets/sprites/black_rook.png",
+          "n": "assets/sprites/black_knight.png",
+          "b": "assets/sprites/black_bishop.png",
+          "q": "assets/sprites/black_queen.png",
+          "k": "assets/sprites/black_king.png"
+        }
+      },
+      "titleBanner": "assets/sprites/title_banner.png",
+      "torch": {
+        "file": "assets/sprites/torch.png",
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "frames": 4,
+        "fps": 10
+      }
+    },
+    "futuristic": {
+      "sheets": {
+        "w": {
+          "p": "assets/sprites/futuristic_white_pawn.png",
+          "r": "assets/sprites/futuristic_white_rook.png",
+          "n": "assets/sprites/futuristic_white_knight.png",
+          "b": "assets/sprites/futuristic_white_bishop.png",
+          "q": "assets/sprites/futuristic_white_queen.png",
+          "k": "assets/sprites/futuristic_white_king.png"
+        },
+        "b": {
+          "p": "assets/sprites/futuristic_black_pawn.png",
+          "r": "assets/sprites/futuristic_black_rook.png",
+          "n": "assets/sprites/futuristic_black_knight.png",
+          "b": "assets/sprites/futuristic_black_bishop.png",
+          "q": "assets/sprites/futuristic_black_queen.png",
+          "k": "assets/sprites/futuristic_black_king.png"
+        }
+      },
+      "titleBanner": "assets/sprites/futuristic_title_banner.png",
+      "torch": {
+        "file": "assets/sprites/futuristic_beacon.png",
+        "frameWidth": 32,
+        "frameHeight": 48,
+        "frames": 4,
+        "fps": 10
+      }
+    }
+  },
+  "titleBanner": "assets/sprites/title_banner.png",
+  "torch": {
+    "file": "assets/sprites/torch.png",
+    "frameWidth": 32,
+    "frameHeight": 48,
+    "frames": 4,
+    "fps": 10
+  }
+}

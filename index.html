@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BATTLE CHESS 1988 — Online Animated Edition</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23181326'/%3E%3Cpath d='M2 12h12v2H2zm1-1L2 5l4 3 2-5 2 5 4-3-1 6z' fill='%23f0c44b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Top 1988 Amiga / DOS Stone Toolbar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-crest">⚔</span>
+      <div>
+        <h1>BATTLE CHESS <span id="brandYear" class="year">1988</span></h1>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="ctrl-group">
+        <span>THEME</span>
+        <select id="themeSelect">
+          <option value="medieval" selected>Medieval 1988</option>
+          <option value="futuristic">Futuristic 2188</option>
+        </select>
+      </label>
+
+      <label class="ctrl-group">
+        <span>MODE</span>
+        <select id="modeSelect">
+          <option value="ai">1P vs AI</option>
+          <option value="local">2P Local</option>
+          <option value="demo">AI vs AI</option>
+        </select>
+      </label>
+
+      <label class="ctrl-group" id="diffGroup">
+        <span>AI</span>
+        <select id="diffSelect">
+          <option value="squire">Squire</option>
+          <option value="knight" selected>Knight</option>
+          <option value="grandmaster">Grandmaster</option>
+        </select>
+      </label>
+
+      <button id="viewBtn" class="btn" title="Toggle 3D Isometric / 2D Classic View">3D View</button>
+      <button id="speedBtn" class="btn" title="Toggle Classic Cinema / Brisk Animation Speed">1x Speed</button>
+      <button id="flipBtn" class="btn" title="Flip Board">Flip</button>
+      <button id="undoBtn" class="btn" title="Undo Move">Undo</button>
+      <button id="bestiaryBtn" class="btn btn-gold" title="Preview All Animated Sprites & Duels">Bestiary</button>
+      <button id="sfxBtn" class="btn btn-active" title="Toggle Retro SFX">SFX: ON</button>
+      <button id="musicBtn" class="btn" title="Toggle 1988 Medieval Chiptune">Music: OFF</button>
+      <button id="newGameBtn" class="btn btn-crimson">New Game</button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <section class="board-wrap">
+      <canvas id="boardCanvas" width="900" height="720"></canvas>
+
+      <!-- Game Over Banner -->
+      <div id="gameOverBanner" class="overlay-card hidden">
+        <h2 id="gameOverTitle">CHECKMATE!</h2>
+        <p id="gameOverSub">White wins the battle for the realm!</p>
+        <div class="overlay-actions">
+          <button id="rematchBtn" class="btn btn-gold">Play Again</button>
+          <button id="dismissOverBtn" class="btn">Inspect Board</button>
+        </div>
+      </div>
+
+      <!-- Pawn Promotion Modal -->
+      <div id="promoModal" class="overlay-card hidden">
+        <h3>CHOOSE PROMOTION</h3>
+        <p>Your valiant Pawn has reached the enemy keep!</p>
+        <div id="promoChoices" class="promo-grid"></div>
+      </div>
+    </section>
+
+    <!-- Medieval Chronicle Sidebar -->
+    <aside class="sidebar">
+      <div class="panel status-panel">
+        <div class="turn-row">
+          <span id="turnBadge" class="turn-badge white">WHITE</span>
+          <span id="statusText" class="status-text">White to move</span>
+        </div>
+        <div id="battleTicker" class="battle-ticker">
+          Select a warrior to march into battle.
+        </div>
+      </div>
+
+      <div class="panel captured-panel">
+        <div class="panel-header">
+          <span>FALLEN WARRIORS</span>
+          <span id="materialScore" class="material-score">EVEN</span>
+        </div>
+        <div class="captured-row">
+          <span class="cap-label white-lbl">WHITE CAPTURED:</span>
+          <div id="capByWhite" class="cap-icons"></div>
+        </div>
+        <div class="captured-row">
+          <span class="cap-label black-lbl">BLACK CAPTURED:</span>
+          <div id="capByBlack" class="cap-icons"></div>
+        </div>
+      </div>
+
+      <div class="panel log-panel">
+        <div class="panel-header">
+          <span>BATTLE CHRONICLE</span>
+          <button id="copyPgnBtn" class="btn btn-sm">Copy PGN</button>
+        </div>
+        <div id="moveLog" class="move-log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Retro 1988 Title Screen Overlay -->
+  <div id="titleOverlay" class="modal-backdrop">
+    <div class="title-modal">
+      <div class="title-art-frame">
+        <img id="titleBannerImg" src="./assets/sprites/title_banner.png" alt="Battle Chess Pixel Art Banner" class="title-banner-img" />
+      </div>
+      <div class="title-theme-switch" id="titleThemeSwitch">
+        <button class="btn btn-sm btn-active" data-theme="medieval">🏰 Medieval 1988</button>
+        <button class="btn btn-sm" data-theme="futuristic">🚀 Futuristic 2188</button>
+      </div>
+      <div class="title-header">
+        <div id="titleKicker" class="title-kicker">INTERPLAY 1988 TRIBUTE • ONLINE EDITION</div>
+        <h2 class="title-logo">BATTLE CHESS</h2>
+        <p id="titleDesc" class="title-desc">
+          Command animated medieval armies in 16-bit VGA combat. Watch Stone Rook Golems smash foes,
+          Sorceress Queens unleash arcane lightning, and Mounted Knights joust for the crown.
+        </p>
+      </div>
+      <div class="title-buttons">
+        <button id="startAIBtn" class="btn btn-gold btn-lg">⚔ 1P vs Computer</button>
+        <button id="startLocalBtn" class="btn btn-lg">♟ 2P Local Match</button>
+        <button id="startDemoBtn" class="btn btn-lg">🏰 AI vs AI Attract Mode</button>
+        <button id="openBestiaryFromTitle" class="btn btn-crimson btn-lg">🎨 Animated Bestiary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Asset Bestiary & Live Duel Preview Modal -->
+  <div id="bestiaryModal" class="modal-backdrop hidden">
+    <div class="bestiary-dialog">
+      <div class="bestiary-head">
+        <h2>⚔ ANIMATED ARMY BESTIARY &amp; DUEL ARENA</h2>
+        <div class="bestiary-head-right">
+          <div class="anim-tabs" id="bestiaryThemeTabs">
+            <button class="btn btn-sm btn-active" data-theme="medieval">🏰 Medieval</button>
+            <button class="btn btn-sm" data-theme="futuristic">🚀 Futuristic</button>
+          </div>
+          <button id="closeBestiaryBtn" class="btn btn-crimson">Close ✕</button>
+        </div>
+      </div>
+
+      <div class="bestiary-controls">
+        <div class="anim-tabs" id="bestiaryAnimTabs">
+          <button class="btn btn-sm btn-active" data-anim="idle">Idle</button>
+          <button class="btn btn-sm" data-anim="walk">Walk / Morph</button>
+          <button class="btn btn-sm" data-anim="attack">Attack</button>
+          <button class="btn btn-sm" data-anim="death">Death</button>
+          <button class="btn btn-sm" data-anim="victory">Victory</button>
+        </div>
+        <div class="duel-picker">
+          <span>Preview Duel:</span>
+          <select id="duelAtkSelect">
+            <option value="w_r">White Rook (Golem)</option>
+            <option value="w_q">White Queen</option>
+            <option value="w_n">White Knight</option>
+            <option value="w_b">White Bishop</option>
+            <option value="w_k">White King</option>
+            <option value="w_p">White Pawn</option>
+          </select>
+          <span>vs</span>
+          <select id="duelDefSelect">
+            <option value="b_k">Black King</option>
+            <option value="b_r">Black Rook</option>
+            <option value="b_q">Black Queen</option>
+            <option value="b_n">Black Knight</option>
+            <option value="b_b">Black Bishop</option>
+            <option value="b_p">Black Pawn</option>
+          </select>
+          <button id="playDuelBtn" class="btn btn-gold btn-sm">⚔ Fight!</button>
+        </div>
+      </div>
+
+      <div class="bestiary-arena-wrap">
+        <canvas id="duelCanvas" width="520" height="148"></canvas>
+      </div>
+
+      <div id="bestiaryGrid" class="bestiary-grid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

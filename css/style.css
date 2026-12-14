@@ -1,0 +1,639 @@
+/* BATTLE CHESS 1988 — Retro Amiga / DOS Stone & Gold Bevel Styling */
+
+:root {
+  --bg-deep: #0d0a15;
+  --stone-dark: #1d1829;
+  --stone-mid: #2c253d;
+  --stone-light: #463d5c;
+  --stone-hi: #655980;
+  --gold: #f0c44b;
+  --gold-dark: #9e721a;
+  --blue-army: #3b7de8;
+  --crimson-army: #cf2a3c;
+  --text-main: #f0e9d8;
+  --text-dim: #a99fbe;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Courier New', Courier, monospace;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Retro Bevelled Topbar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #332b47 0%, #211b30 100%);
+  border-bottom: 3px solid var(--gold-dark);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.65);
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-crest {
+  font-size: 22px;
+  color: var(--gold);
+  text-shadow: 0 2px 0 #000;
+}
+
+.brand h1 {
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 #110c1c;
+}
+
+.brand .year {
+  color: #82c8ff;
+  font-size: 14px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--stone-dark);
+  border: 2px solid var(--stone-light);
+  padding: 3px 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.ctrl-group select,
+.duel-picker select {
+  background: #130f1e;
+  color: var(--text-main);
+  border: 1px solid var(--stone-hi);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+/* Classic 1988 Raised Bevel Buttons */
+.btn {
+  background: linear-gradient(180deg, #4a4063 0%, #2f2842 100%);
+  color: var(--text-main);
+  border: 2px solid #120e1c;
+  border-top-color: #7c6ea0;
+  border-left-color: #6a5e8a;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #0e0a16;
+  transition: filter 0.1s ease, transform 0.05s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.16);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  border-top-color: #120e1c;
+  border-left-color: #120e1c;
+  border-bottom-color: #6a5e8a;
+  border-right-color: #6a5e8a;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-active {
+  background: linear-gradient(180deg, #2d66c8 0%, #1c428a 100%);
+  border-top-color: #78b4ff;
+  border-left-color: #5ea2f5;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #e0aa2e 0%, #9b6c12 100%);
+  color: #1a1004;
+  text-shadow: 0 1px 0 rgba(255, 245, 190, 0.5);
+  border-top-color: #ffe891;
+  border-left-color: #f4d062;
+}
+
+.btn-crimson {
+  background: linear-gradient(180deg, #c62839 0%, #7d1421 100%);
+  border-top-color: #ff7a88;
+  border-left-color: #e65564;
+}
+
+.btn-sm {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.btn-lg {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+/* Main Stage Layout */
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 12px;
+  padding: 12px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.board-wrap {
+  position: relative;
+  background: #110d1b;
+  border: 3px solid var(--stone-light);
+  box-shadow: inset 0 0 0 2px #09060f, 0 10px 32px rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#boardCanvas {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 90px);
+  display: block;
+  image-rendering: pixelated;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* Sidebar Panels */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel {
+  background: linear-gradient(180deg, #272038 0%, #1b1628 100%);
+  border: 2px solid var(--stone-light);
+  border-top-color: var(--stone-hi);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  padding: 10px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--gold);
+  border-bottom: 1px solid var(--stone-light);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.turn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.turn-badge {
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border: 2px solid #000;
+}
+
+.turn-badge.white {
+  background: linear-gradient(180deg, #4b8ff2 0%, #2456b2 100%);
+  color: #fff;
+}
+
+.turn-badge.black {
+  background: linear-gradient(180deg, #d82d40 0%, #861522 100%);
+  color: #fff;
+}
+
+.status-text {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.status-text.check {
+  color: #ff5864;
+  animation: blinkCheck 0.8s infinite;
+}
+
+@keyframes blinkCheck {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.battle-ticker {
+  background: #120e1c;
+  border: 1px inset var(--stone-light);
+  padding: 7px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e6d7a8;
+  min-height: 44px;
+}
+
+/* Captured Graveyard */
+.captured-row {
+  margin-bottom: 6px;
+}
+.cap-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  margin-bottom: 3px;
+}
+.white-lbl { color: #82b8ff; }
+.black-lbl { color: #ff7e8b; }
+
+.cap-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: 28px;
+  background: #130f1e;
+  border: 1px solid #352d47;
+  padding: 3px;
+  align-items: center;
+}
+
+.cap-mini {
+  width: 26px;
+  height: 26px;
+  image-rendering: pixelated;
+}
+
+.material-score {
+  font-size: 11px;
+  color: #9be7a8;
+}
+
+/* Move Log */
+.log-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.move-log {
+  background: #120e1c;
+  border: 1px solid #352d47;
+  padding: 6px;
+  height: 290px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.move-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 1fr;
+  padding: 1px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.move-row:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.move-num { color: var(--text-dim); }
+.move-w { color: #b8d8ff; font-weight: bold; }
+.move-b { color: #ffadb6; font-weight: bold; }
+.move-capture { color: var(--gold); }
+
+/* In-Board Overlays (Promotion / Game Over) */
+.overlay-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, #2d2542 0%, #181326 100%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 3px #0e0a16, 0 18px 40px rgba(0, 0, 0, 0.85);
+  padding: 20px 24px;
+  text-align: center;
+  z-index: 20;
+  min-width: 290px;
+}
+
+.overlay-card h2, .overlay-card h3 {
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.overlay-card p {
+  font-size: 13px;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+.overlay-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.promo-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+}
+
+.promo-btn canvas {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+}
+
+/* Title & Bestiary Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 14, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.title-modal {
+  max-width: 680px;
+  width: 100%;
+  background: linear-gradient(180deg, #2a223e 0%, #151022 100%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 4px #090710, 0 24px 64px rgba(0, 0, 0, 0.9);
+  padding: 18px;
+  text-align: center;
+}
+
+.title-art-frame {
+  border: 3px solid #120e1c;
+  outline: 2px solid var(--stone-hi);
+  background: #0d0a15;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.title-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.title-kicker {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #8cc9ff;
+  margin-bottom: 4px;
+}
+
+.title-logo {
+  font-size: 38px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 #140b18, 0 0 22px rgba(240, 196, 75, 0.35);
+  margin-bottom: 8px;
+}
+
+.title-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d8cee8;
+  max-width: 560px;
+  margin: 0 auto 16px;
+}
+
+.title-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Bestiary Dialog */
+.bestiary-dialog {
+  max-width: 920px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #29223c 0%, #151021 100%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  padding: 16px;
+}
+
+.bestiary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--stone-light);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.bestiary-head h2 {
+  font-size: 16px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+}
+
+.bestiary-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.anim-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.duel-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.bestiary-arena-wrap {
+  background: #120e1c;
+  border: 2px solid var(--stone-light);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+#duelCanvas {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.bestiary-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.bestiary-card {
+  background: #141020;
+  border: 2px solid var(--stone-light);
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.bestiary-card.white-card { border-top-color: var(--blue-army); }
+.bestiary-card.black-card { border-top-color: var(--crimson-army); }
+
+.bestiary-card canvas {
+  width: 84px;
+  height: 84px;
+  image-rendering: pixelated;
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.bestiary-card .card-name {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--text-main);
+}
+
+.bestiary-card .card-sub {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.title-theme-switch {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bestiary-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Futuristic 2188 Cyber-Neon UI Skin */
+body.theme-futuristic {
+  --bg-deep: #050914;
+  --stone-dark: #0d1629;
+  --stone-mid: #162440;
+  --stone-light: #26426e;
+  --stone-hi: #3a68a8;
+  --gold: #36dcff;
+  --gold-dark: #1484c4;
+}
+
+body.theme-futuristic .topbar {
+  background: linear-gradient(180deg, #132340 0%, #0a1326 100%);
+  border-bottom-color: #26b8ff;
+}
+
+body.theme-futuristic .panel {
+  background: linear-gradient(180deg, #121f38 0%, #0a1222 100%);
+}
+
+body.theme-futuristic .brand .year {
+  color: #ff587a;
+}
+
+body.theme-futuristic .btn-gold {
+  background: linear-gradient(180deg, #28c8f5 0%, #0d72b8 100%);
+  color: #03111c;
+  border-top-color: #9bf4ff;
+  border-left-color: #62e2ff;
+}
+
+body.theme-futuristic .title-modal,
+body.theme-futuristic .bestiary-dialog,
+body.theme-futuristic .overlay-card {
+  background: linear-gradient(180deg, #12213d 0%, #081020 100%);
+  border-color: #32d4ff;
+}
+
+@media (max-width: 960px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+  .move-log {
+    height: 180px;
+  }
+  .bestiary-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .title-logo { font-size: 26px; }
+  .bestiary-grid { grid-template-columns: repeat(2, 1fr); }
+}
