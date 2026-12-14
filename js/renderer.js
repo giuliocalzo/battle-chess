@@ -12,6 +12,8 @@ export class BoardRenderer {
     this.flipped = false; // false = White at bottom; true = Black at bottom
     this.time = 0;
     this.layout = null;
+    this._lastHoverKey = null;
+    this._hoverTime = 0;
   }
 
   // Computes board geometry for current canvas pixel size
@@ -510,12 +512,18 @@ export class BoardRenderer {
   }
 
   _drawPieces(ctx, state) {
-    const { game, director, dragging } = state;
+    const { game, director, dragging, hoverSq } = state;
     const hiddenIds = director.active ? director.active.hiddenIds : new Set();
+
+    const hoverKey = hoverSq ? `${hoverSq.r},${hoverSq.c}` : null;
+    if (hoverKey !== this._lastHoverKey) {
+      this._lastHoverKey = hoverKey;
+      this._hoverTime = this.time;
+    }
 
     const drawList = [];
 
-    // Static board pieces
+    // Static board pieces — completely still by default, animate only when hovered!
     for (let r = 0; r < 8; r++) {
       for (let c = 0; c < 8; c++) {
         const p = game.board[r][c];
@@ -524,8 +532,7 @@ export class BoardRenderer {
 
         const pt = this.getSquareCenter(r, c);
         const size = this.getPieceSizeAt(r);
-        // Subtle staggered idle phase per piece so the army breathes organically!
-        const phaseOffset = (r * 7 + c * 13) * 0.37;
+        const isHovered = Boolean(hoverSq && hoverSq.r === r && hoverSq.c === c);
         drawList.push({
           sortY: pt.y,
           x: pt.x,
@@ -535,7 +542,7 @@ export class BoardRenderer {
           color: p.color,
           type: p.type,
           anim: 'idle',
-          animTime: this.time + phaseOffset,
+          animTime: isHovered ? (this.time - this._hoverTime) : 0,
           flipX: p.color === 'b', // White faces right, Black faces left toward enemy
           alpha: 1,
           loop: true,
